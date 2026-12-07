@@ -27,13 +27,13 @@ Support: the latest package version of each supported .NET version band is suppo
 
 If the shared framework targeted by your app includes a package's library, you only need a `PackageReference` to use a later version than the one in the framework. If the library is not included in a shared framework your app targets, you need a `PackageReference`. For example, if you are targeting `net10.0` and need to use the .NET 11 version of System.Text.Json, then you need an `11.0.x` version `PackageReference`. If you are targeting `net10.0` and only need the .NET 10 version of System.Text.Json, then you do not need a `PackageReference`. See [Package Pruning](https://devblogs.microsoft.com/dotnet/nuget-package-pruning-in-dotnet-10/) for more insight.
 
-The advantage of using libraries supplied by the shared framework directly (no `PackageRef`) is smaller deployments and servicing being provided by the runtime. The advantage of using a newer package version is getting access to newer functionality.
+The advantage of using libraries supplied by the shared framework directly (no `PackageRef`) is smaller deployments and servicing being provided by the runtime, at least for apps that use framework-dependent deployments. The advantage of using a newer package version is getting access to newer functionality.
 
 The following libraries use this servicing model:
 
-- [.NET Runtime Packages](https://github.com/dotnet/runtime) (see [.NET runtime packages](#net-runtime-packages))
-- [ASP.NET Core Packages](https://github.com/dotnet/aspnetcore)
-- [Entity Framework Core Packages](https://github.com/dotnet/efcore)
+- [.NET Runtime Packages](https://github.com/dotnet/runtime): See [.NET runtime packages](#net-runtime-packages).
+- [ASP.NET Core Packages](https://github.com/dotnet/aspnetcore): Some libraries are included in the [`Microsoft.AspNetCore.App` shared framework](https://learn.microsoft.com/aspnet/core/fundamentals/target-aspnetcore#use-the-aspnet-core-shared-framework), while others, such as `Microsoft.AspNetCore.Authentication.JwtBearer` and `Microsoft.AspNetCore.SignalR.Client`, are available as separate packages.
+- [Entity Framework Core Packages](https://github.com/dotnet/efcore): EF Core libraries are not included in a shared framework and are distributed as packages.
 
 ### .NET runtime packages
 
@@ -60,7 +60,7 @@ In .NET 10 and earlier, the `Microsoft.Extensions.*` packages listed under `Micr
 - [System.Net.Http.Json](https://www.nuget.org/packages/System.Net.Http.Json)
 - [System.Net.ServerSentEvents](https://www.nuget.org/packages/System.Net.ServerSentEvents)
 - [System.Reflection.Metadata](https://www.nuget.org/packages/System.Reflection.Metadata)
-- [System.Runtime.Serialization.Formatters](https://www.nuget.org/packages/System.Runtime.Serialization.Formatters)
+- [System.Runtime.Serialization.Formatters](https://www.nuget.org/packages/System.Runtime.Serialization.Formatters) (exception: the shared framework version of `BinaryFormatter` throws; [the package version is unsupported and provided for compatibility](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/compatibility-package))
 - [System.Text.Encoding.CodePages](https://www.nuget.org/packages/System.Text.Encoding.CodePages)
 - [System.Text.Encodings.Web](https://www.nuget.org/packages/System.Text.Encodings.Web)
 - [System.Text.Json](https://www.nuget.org/packages/System.Text.Json)
@@ -118,6 +118,8 @@ In .NET 10 and earlier, the `Microsoft.Extensions.*` packages listed under `Micr
 - [System.Windows.Extensions](https://www.nuget.org/packages/System.Windows.Extensions)
 
 #### No shared framework
+
+ The listed `Microsoft.Bcl.*` package assemblies are not included in shared frameworks, but provide compatibility backports of APIs available in newer frameworks. The newer frameworks do not need a `PackageReference` to use those APIs.
 
 - [Microsoft.Bcl.AsyncInterfaces](https://www.nuget.org/packages/Microsoft.Bcl.AsyncInterfaces)
 - [Microsoft.Bcl.Cryptography](https://www.nuget.org/packages/Microsoft.Bcl.Cryptography)
