@@ -10,11 +10,11 @@ The following table lists supported releases.
 
 |  Version  | Release Date | Release type | Support phase | Latest Patch Version | End of Support |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| [.NET 11.0](release-notes/11.0/README.md) | November 10, 2026 | [STS][policies] | Active | [11.0.0][11.0.0] | November 14, 2028 |
-| [.NET 10.0](release-notes/10.0/README.md) | [November 11, 2025](https://devblogs.microsoft.com/dotnet/announcing-dotnet-10/) | [LTS][policies] | Active | [10.0.15][10.0.15] | November 14, 2028 |
+| [.NET 11.0](release-notes/11.0/README.md) | November 10, 2026 | [STS][policies] | Active | [11.0.1][11.0.1] | November 14, 2028 |
+| [.NET 10.0](release-notes/10.0/README.md) | [November 11, 2025](https://devblogs.microsoft.com/dotnet/announcing-dotnet-10/) | [LTS][policies] | Active | [10.0.16][10.0.16] | November 14, 2028 |
 
-[11.0.0]: release-notes/11.0/11.0.0/11.0.0.md
-[10.0.15]: release-notes/10.0/10.0.15/10.0.15.md
+[11.0.1]: release-notes/11.0/11.0.1/11.0.1.md
+[10.0.16]: release-notes/10.0/10.0.16/10.0.16.md
 [9.0.23]: release-notes/9.0/9.0.23/9.0.23.md
 [8.0.34]: release-notes/8.0/8.0.34/8.0.34.md
 
