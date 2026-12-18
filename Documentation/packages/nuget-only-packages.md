@@ -1,6 +1,6 @@
 # NuGet-only packages
 
-The following packages are built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), and [dotnet/efcore](https://github.com/dotnet/efcore). Their libraries aren't included in any shared framework, so they're only available as packages. The lists include build and test packages but exclude runtime and targeting packs, templates, .NET tools, site extensions, and internal asset packages. For packages whose libraries are also included in a shared framework, see [Shared framework packages](shared-framework-packages.md).
+The following packages are built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), [dotnet/efcore](https://github.com/dotnet/efcore), and [dotnet/windowsdesktop](https://github.com/dotnet/windowsdesktop). Their libraries aren't included in any shared framework, so they're only available as packages. The lists include build and test packages. Packs, build tooling, internal implementation packages, .NET tools, templates, and site extensions aren't listed here. For packages whose libraries are also included in a shared framework, see [Shared framework packages](shared-framework-packages.md).
 
 ## .NET Runtime
 
@@ -57,6 +57,7 @@ The listed `Microsoft.Bcl.*` packages provide compatibility backports of APIs av
 - [Microsoft.AspNetCore.Authentication.WsFederation](https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.WsFederation)
 - [Microsoft.AspNetCore.AzureAppServices.HostingStartup](https://www.nuget.org/packages/Microsoft.AspNetCore.AzureAppServices.HostingStartup)
 - [Microsoft.AspNetCore.AzureAppServicesIntegration](https://www.nuget.org/packages/Microsoft.AspNetCore.AzureAppServicesIntegration)
+- [Microsoft.AspNetCore.Components.Analyzers](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.Analyzers)
 - [Microsoft.AspNetCore.Components.CustomElements](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.CustomElements)
 - [Microsoft.AspNetCore.Components.Gateway](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.Gateway)
 - [Microsoft.AspNetCore.Components.QuickGrid](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.QuickGrid)
@@ -126,3 +127,7 @@ The listed `Microsoft.Bcl.*` packages provide compatibility backports of APIs av
 - [Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite)
 - [Microsoft.EntityFrameworkCore.Tasks](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Tasks)
 - [Microsoft.EntityFrameworkCore.Tools](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Tools)
+
+## Windows Desktop
+
+- [Microsoft.Windows.Compatibility](https://www.nuget.org/packages/Microsoft.Windows.Compatibility) (a meta-package that references Windows-specific packages, including some listed in [Shared framework packages](shared-framework-packages.md))

@@ -1,6 +1,6 @@
 # Shared framework packages
 
-The following packages are built from [dotnet/runtime](https://github.com/dotnet/runtime) and [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), and their libraries are also included in a shared framework. Each library is listed under every shared framework that directly includes it. For packages whose libraries aren't included in a shared framework, see [NuGet-only packages](nuget-only-packages.md).
+The following packages are built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), and [dotnet/winforms](https://github.com/dotnet/winforms), and their libraries are also included in a shared framework. Each library is listed under every shared framework that directly includes it. For packages whose libraries aren't included in a shared framework, see [NuGet-only packages](nuget-only-packages.md).
 
 `Microsoft.AspNetCore.App` and `Microsoft.WindowsDesktop.App` build on `Microsoft.NETCore.App`, so apps that use either framework also have the libraries listed under `Microsoft.NETCore.App`. The two frameworks are independent, but an app can reference both.
 
@@ -106,6 +106,7 @@ In .NET 10 and earlier, the `Microsoft.Extensions.*` packages listed under `Micr
 - [System.Diagnostics.EventLog](https://www.nuget.org/packages/System.Diagnostics.EventLog)
 - [System.Diagnostics.PerformanceCounter](https://www.nuget.org/packages/System.Diagnostics.PerformanceCounter)
 - [System.DirectoryServices](https://www.nuget.org/packages/System.DirectoryServices)
+- [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common)
 - [System.Formats.Nrbf](https://www.nuget.org/packages/System.Formats.Nrbf)
 - [System.IO.Packaging](https://www.nuget.org/packages/System.IO.Packaging)
 - [System.Resources.Extensions](https://www.nuget.org/packages/System.Resources.Extensions)

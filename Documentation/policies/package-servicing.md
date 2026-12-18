@@ -25,7 +25,7 @@ Some packages are produced alongside .NET runtime libraries and are versioned an
 
 Support: the latest package version of each supported .NET version band is supported, like 10.0.latest and 11.0.latest.
 
-Packages built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), and [dotnet/efcore](https://github.com/dotnet/efcore) use this servicing model. They fall into two groups:
+Packages built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), [dotnet/efcore](https://github.com/dotnet/efcore), and the Windows desktop repositories ([dotnet/winforms](https://github.com/dotnet/winforms) and [dotnet/windowsdesktop](https://github.com/dotnet/windowsdesktop)) use this servicing model. They fall into two groups:
 
 - [Shared framework packages](../packages/shared-framework-packages.md): the package's library is also included in a shared framework, such as `Microsoft.NETCore.App` or `Microsoft.AspNetCore.App`.
 - [NuGet-only packages](../packages/nuget-only-packages.md): the library isn't included in any shared framework, so apps get it from the package.
