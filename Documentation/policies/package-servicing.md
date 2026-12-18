@@ -8,7 +8,7 @@ See [.NET Support](../../support.md) for more general information.
 
 ## Latest-version servicing
 
-The default package servicing model is "latest version". The team publishes an updated package with a security and/or functionality fixes. 
+The default package servicing model is "latest version". The team publishes an updated package with a security and/or functionality fixes.
 
 Support: only the latest package version is supported.
 
@@ -21,21 +21,18 @@ The following libraries use this servicing model:
 
 ## Runtime-library servicing
 
-Some packages match a runtime library (in name and content), like System.Text.Json. In this case, the team publishes fixes for the library in the runtime and the package at the same time. The version numbers will match. In the typical case, there will be multiple releases on the same day, like .NET 10 and 11 runtimes and .NET 10 and 11 packages for runtime-libraries. We update the packages even if they have had no fixes. That's done, in part, to make the version numbers match.
+Some packages are produced alongside .NET runtime libraries and are versioned and serviced with the corresponding .NET version band. The package and runtime library versions match. In the typical case, there will be multiple releases on the same day, like .NET 10 and 11 runtimes and .NET 10 and 11 packages for runtime-libraries. We update the packages even if they have had no fixes. That's done, in part, to make the version numbers match.
 
 Support: the latest package version of each supported .NET version band is supported, like 10.0.latest and 11.0.latest.
 
-You only need to reference runtime-library packages if you want a later version of the package than what comes with the runtime distribution. For example, if you are targeting `net10.0` and need to use the .NET 11 version System.Text.Json, then you need an `11.0.x` version `PackageReference`. If you are targeting `net10.0` and only need the .NET 10 version of System.Text.Json, then you do not need a `PackageReference` for the runtime-library. See [Package Pruning](https://devblogs.microsoft.com/dotnet/nuget-package-pruning-in-dotnet-10/) for more insight.
+Packages built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), [dotnet/efcore](https://github.com/dotnet/efcore), and the Windows desktop repositories ([dotnet/winforms](https://github.com/dotnet/winforms) and [dotnet/windowsdesktop](https://github.com/dotnet/windowsdesktop)) use this servicing model. They fall into two groups:
 
-The advantage of using runtime libraries directly (no `PackageRef`) is smaller deployments and servicing being provided by the runtime, at least for apps that use framework-dependent deployments. The advantage of using a newer package version is getting access to newer functionality.
+- [Shared framework packages](../packages/shared-framework-packages.md): the package's library is also included in a shared framework, such as `Microsoft.NETCore.App` or `Microsoft.AspNetCore.App`.
+- [NuGet-only packages](../packages/nuget-only-packages.md): the library isn't included in any shared framework, so apps get it from the package.
 
-The following libraries use this servicing model:
+If the shared framework targeted by your app includes a package's library, you only need a `PackageReference` to use a later version than the one in the framework. Otherwise, you need a `PackageReference`. For example, if you are targeting `net10.0` and need to use the .NET 11 version of System.Text.Json, then you need an `11.0.x` version `PackageReference`. If you are targeting `net10.0` and only need the .NET 10 version of System.Text.Json, then you do not need a `PackageReference`. See [Package Pruning](https://devblogs.microsoft.com/dotnet/nuget-package-pruning-in-dotnet-10/) for more insight.
 
-- [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection)
-- [System.Text.Json](https://www.nuget.org/packages/System.Text.Json)
-- [System.Diagnostics.DiagnosticSource](https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource)
-- [ASP.NET Core Packages](https://github.com/dotnet/aspnetcore)
-- [Entity Framework Core Packages](https://github.com/dotnet/efcore)
+The advantage of using libraries supplied by the shared framework directly (no `PackageReference`) is smaller deployments and servicing being provided by the runtime, at least for apps that use framework-dependent deployments. The advantage of using a newer package version is getting access to newer functionality.
 
 ## Support
 
