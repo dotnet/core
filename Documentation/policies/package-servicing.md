@@ -21,19 +21,18 @@ The following libraries use this servicing model:
 
 ## Runtime-library servicing
 
-Some packages are produced alongside .NET runtime libraries and are versioned and serviced with the corresponding .NET version band. The package and runtime library versions match. The packages may also be included in a shared framework, depending on the package and target framework. In the typical case, there will be multiple releases on the same day, like .NET 10 and 11 runtimes and .NET 10 and 11 packages for runtime-libraries. We update the packages even if they have had no fixes. That's done, in part, to make the version numbers match.
+Some packages are produced alongside .NET runtime libraries and are versioned and serviced with the corresponding .NET version band. The package and runtime library versions match. In the typical case, there will be multiple releases on the same day, like .NET 10 and 11 runtimes and .NET 10 and 11 packages for runtime-libraries. We update the packages even if they have had no fixes. That's done, in part, to make the version numbers match.
 
 Support: the latest package version of each supported .NET version band is supported, like 10.0.latest and 11.0.latest.
 
-If the shared framework targeted by your app includes a package's library, you only need a `PackageReference` to use a later version than the one in the framework. If the library is not included in a shared framework your app targets, you need a `PackageReference`. For example, if you are targeting `net10.0` and need to use the .NET 11 version of System.Text.Json, then you need an `11.0.x` version `PackageReference`. If you are targeting `net10.0` and only need the .NET 10 version of System.Text.Json, then you do not need a `PackageReference`. See [Package Pruning](https://devblogs.microsoft.com/dotnet/nuget-package-pruning-in-dotnet-10/) for more insight.
+Packages built from [dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore), and [dotnet/efcore](https://github.com/dotnet/efcore) use this servicing model. They fall into two groups:
 
-The advantage of using libraries supplied by the shared framework directly (no `PackageRef`) is smaller deployments and servicing being provided by the runtime, at least for apps that use framework-dependent deployments. The advantage of using a newer package version is getting access to newer functionality.
+- [Shared framework packages](../packages/shared-framework-packages.md): the package's library is also included in a shared framework, such as `Microsoft.NETCore.App` or `Microsoft.AspNetCore.App`.
+- [NuGet-only packages](../packages/nuget-only-packages.md): the library isn't included in any shared framework, so apps get it from the package.
 
-The following libraries use this servicing model:
+If the shared framework targeted by your app includes a package's library, you only need a `PackageReference` to use a later version than the one in the framework. Otherwise, you need a `PackageReference`. For example, if you are targeting `net10.0` and need to use the .NET 11 version of System.Text.Json, then you need an `11.0.x` version `PackageReference`. If you are targeting `net10.0` and only need the .NET 10 version of System.Text.Json, then you do not need a `PackageReference`. See [Package Pruning](https://devblogs.microsoft.com/dotnet/nuget-package-pruning-in-dotnet-10/) for more insight.
 
-- [.NET Runtime Packages](https://github.com/dotnet/runtime): See the [.NET runtime package list](../packages/runtime-packages.md).
-- [ASP.NET Core Packages](https://github.com/dotnet/aspnetcore): See the [ASP.NET Core package list](../packages/aspnetcore-packages.md).
-- [Entity Framework Core Packages](https://github.com/dotnet/efcore): EF Core libraries are not included in a shared framework and are distributed as packages.
+The advantage of using libraries supplied by the shared framework directly (no `PackageReference`) is smaller deployments and servicing being provided by the runtime, at least for apps that use framework-dependent deployments. The advantage of using a newer package version is getting access to newer functionality.
 
 ## Support
 
