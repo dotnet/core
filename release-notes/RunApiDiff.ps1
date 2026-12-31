@@ -1,4 +1,4 @@
-﻿# This script allows running API-diff to generate the dotnet/core report that compares the APIs introduced between two previews, in the format expected for publishing in the dotnet/core repo.
+# This script allows running API-diff to generate the dotnet/core report that compares the APIs introduced between two previews, in the format expected for publishing in the dotnet/core repo.
 
 # Prerequisites:
 # - PowerShell 7.0 or later
@@ -783,13 +783,17 @@ Function DownloadPackage {
             Write-Error "Either -version or both -releaseKind and -previewNumberVersion must be provided to DownloadPackage." -ErrorAction Stop
         }
 
-        # Search for the package version
+        # Search for the package version. Use an anchored regex so e.g. preview.1 does not
+        # match multi-digit milestones such as preview.10 or preview.11.
         $searchTerm = ""
+        $versionPattern = ""
         If ($releaseKind -eq "ga") {
             $searchTerm = "$dotNetVersion.$previewNumberVersion"
+            $versionPattern = "^$([regex]::Escape("$dotNetVersion.$previewNumberVersion"))$"
         }
         Else {
             $searchTerm = "$dotNetVersion.*-$releaseKind.$previewNumberVersion*"
+            $versionPattern = "^$([regex]::Escape($dotNetVersion))\.\d+-$([regex]::Escape("$releaseKind.$previewNumberVersion"))(\.|$)"
         }
 
         # Try flat2 (PackageBaseAddress) first — works reliably on all feeds including per-build shipping feeds
@@ -802,7 +806,7 @@ Function DownloadPackage {
 
             try {
                 $versionsResult = Invoke-RestMethod -Uri $versionsUrl
-                $matchingVersions = @($versionsResult.versions | Where-Object { $_ -Like $searchTerm } | Sort-Object { [regex]::Replace($_, "\d+", { $args[0].Value.PadLeft(10, '0') }) } -Descending)
+                $matchingVersions = @($versionsResult.versions | Where-Object { $_ -match $versionPattern } | Sort-Object { [regex]::Replace($_, "\d+", { $args[0].Value.PadLeft(10, '0') }) } -Descending)
 
                 If ($matchingVersions.Count -gt 0) {
                     $version = $matchingVersions[0]
@@ -843,7 +847,7 @@ Function DownloadPackage {
             }
 
             # Filter versions matching search term
-            $matchingVersions = @($package.versions | Where-Object -Property version -Like $searchTerm | Sort-Object { [regex]::Replace($_.version, "\d+", { $args[0].Value.PadLeft(10, '0') }) } -Descending)
+            $matchingVersions = @($package.versions | Where-Object { $_.version -match $versionPattern } | Sort-Object { [regex]::Replace($_.version, "\d+", { $args[0].Value.PadLeft(10, '0') }) } -Descending)
 
             If ($matchingVersions.Count -eq 0) {
                 Write-Error "No NuGet packages found with search term '$searchTerm'." -ErrorAction Stop
